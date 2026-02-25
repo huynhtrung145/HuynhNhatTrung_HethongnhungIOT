@@ -1,0 +1,10 @@
+16:56:36 **** Incremental Build of configuration Debug for project Bai5_NgoaiviGPIO ****
+make -j8 all 
+arm-none-eabi-size  Bai5_NgoaiviGPIO.elf 
+   text	   data	    bss	    dec	    hex	filename
+   1364	      0	   1568	   2932	    b74	Bai5_NgoaiviGPIO.elf
+Finished building: default.size.stdout
+ 
+
+16:56:36 Build Finished. 0 errors, 0 warnings. (took 215ms)
+

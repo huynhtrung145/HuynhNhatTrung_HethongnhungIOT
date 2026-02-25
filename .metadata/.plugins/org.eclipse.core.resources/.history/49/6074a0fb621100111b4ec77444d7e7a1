@@ -1,0 +1,50 @@
+/*
+ * bai2.c
+ *
+ *  Created on: Feb 24, 2026
+ *      Author: LENOVO
+ */
+RCC_AHB1PeriphClockCmd(BUTTONControl_SetClock, ENABLE);
+
+    GPIO_InitStructure.GPIO_Pin = BUTTON_GPIO_PIN;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_InitStructure.GPIO_PuPd = GPIO_PuPd_UP;
+
+    GPIO_Init(BUTTON_GPIO_PORT, &GPIO_InitStructure);
+}
+
+/******************************************************************************/
+/* CONTROL BUZZER */
+/******************************************************************************/
+
+static void buzzerControlSetStatus(GPIO_TypeDef *pGPIOx,
+                                   uint16_t wGPIO_Pin,
+                                   uint8_t byStatus)
+{
+    if (byStatus == GPIO_PIN_SET)
+    {
+        pGPIOx->BSRRL = wGPIO_Pin;
+    }
+    else
+    {
+        pGPIOx->BSRRH = wGPIO_Pin;
+    }
+}
+
+/******************************************************************************/
+/* READ BUTTON */
+/******************************************************************************/
+
+static uint8_t buttonReadStatus(GPIO_TypeDef *pGPIOx, uint16_t wGPIO_Pin)
+{
+    if ((pGPIOx->IDR & wGPIO_Pin) != (uint32_t)Bit_RESET)
+    {
+        return GPIO_PIN_SET;
+    }
+    else
+    {
+        return GPIO_PIN_RESET;
+    }
+}
+

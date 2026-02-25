@@ -1,0 +1,5 @@
+../Src/main.c:42:13:led_Init	16	static
+../Src/main.c:62:13:buzzer_Init	16	static
+../Src/main.c:78:13:buttonB2_Init	16	static
+../Src/main.c:100:17:mainInit	8	static
+../Src/main.c:112:9:main	8	static
